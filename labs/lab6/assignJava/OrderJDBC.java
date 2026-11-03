@@ -11,6 +11,7 @@ import java.io.File;
 import java.math.BigDecimal;
 import java.sql.Connection;
 import java.sql.DriverManager;
+import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.ResultSetMetaData;
 import java.sql.SQLException;
@@ -77,7 +78,7 @@ public class OrderJDBC
 	 */
 	public Connection connect() throws SQLException
 	{
-	    // TODO: Verify connection information is correct
+	    // DONE: Verify connection information is correct
 		String uid = "testuser";
 		String url = "jdbc:mysql://localhost/testuser"; 		
 		String pw = "304testpw";
@@ -116,7 +117,7 @@ public class OrderJDBC
 	    {
 	        // Create statement
 	        Statement stmt = con.createStatement();
-	        
+
 	        Scanner scanner = new Scanner(new File(fileName));
 	        // Read commands separated by ;
 	        scanner.useDelimiter(";");
@@ -148,10 +149,24 @@ public class OrderJDBC
     public String listAllCustomers() throws SQLException
     {
         System.out.println("Executing list all customers.");
-        
         StringBuilder output = new StringBuilder();
-       
-        // TODO: Traverse ResultSet and use StringBuilder.append() to add columns/rows to output string
+        // DONE: Traverse ResultSet and use StringBuilder.append() to add columns/rows to output string
+        Statement stmt = con.createStatement();
+        ResultSet rst = stmt.executeQuery("SELECT CustomerId, CustomerName FROM Customer");
+
+        output.append("CustomerId, CustomerName");
+        while (rst.next())
+        {
+            output.append("\n");
+            output.append(rst.getString("CustomerId"));
+            output.append(", ");
+            output.append(rst.getString("CustomerName"));
+            
+        }
+
+        rst.close();
+        stmt.close();
+
         return output.toString();
     }
     
@@ -169,8 +184,32 @@ public class OrderJDBC
      */
     public String listCustomerOrders(String customerId) throws SQLException
     {
-        // TODO: Similar to listAllCustomers(), execute query and store results in a StringBuilder, then output as a String
-        return "";
+        // DONE: Similar to listAllCustomers(), execute query and store results in a StringBuilder, then output as a String
+        StringBuilder output = new StringBuilder();
+        Statement stmt = con.createStatement();
+        ResultSet rst = stmt.executeQuery("SELECT orderId, OrderDate, Customer.CustomerId, EmployeeId, Total FROM Customer join Orders on Customer.CustomerId = Orders.CustomerId where Customer.CustomerId = '" + customerId + "' order by OrderId");
+        
+        output.append("OrderId, OrderDate, CustomerId, EmployeeId, Total");
+        while (rst.next())
+        {
+            output.append("\n");
+            output.append(rst.getString("OrderId"));
+            output.append(", ");
+            output.append(rst.getDate("OrderDate"));
+            output.append(", ");
+            output.append(rst.getString("CustomerId"));
+            output.append(", ");
+            output.append(rst.getString("EmployeeId"));
+            output.append(", ");
+            output.append(rst.getBigDecimal("Total"));
+            
+            
+        }
+        
+        rst.close();
+        stmt.close();
+        
+        return output.toString();
     }
     
     /**
@@ -182,8 +221,11 @@ public class OrderJDBC
      */
     public ResultSet listLineItemsForOrder(String orderId) throws SQLException
     {
-        // TODO: Use a PreparedStatement for this query.  Return the ResultSet.
-        return null; 
+        // DONE: Use a PreparedStatement for this query.  Return the ResultSet.
+        String sql = "SELECT * FROM OrderedProduct WHERE OrderId = ?";
+        PreparedStatement stmt = con.prepareStatement(sql);
+        stmt.setString(1, orderId);
+        return stmt.executeQuery();
     }
     
     /**
@@ -196,8 +238,12 @@ public class OrderJDBC
      */
     public ResultSet computeOrderTotal(String orderId) throws SQLException
     {
-        // TODO: Use a PreparedStatement for this query.  Return the ResultSet.
-        return null;
+        // DONE: Use a PreparedStatement for this query.  Return the ResultSet.
+        String sql = "SELECT SUM(Quantity * Price) AS orderTotal FROM OrderedProduct WHERE OrderId = ?";
+        PreparedStatement stmt = con.prepareStatement(sql);
+        stmt.setString(1, orderId);
+
+        return stmt.executeQuery();
     }
     
     /**
@@ -206,7 +252,12 @@ public class OrderJDBC
      */
     public void addCustomer(String customerId, String customerName) throws SQLException
     {
-        // TODO: Use a PreparedStatement for this INSERT.        
+        // DONE: Use a PreparedStatement for this INSERT.  
+        String sql = "INSERT INTO Customer (CustomerId, CustomerName) VALUES (?, ?)";
+        PreparedStatement stmt = con.prepareStatement(sql);
+        stmt.setString(1, customerId);
+        stmt.setString(2, customerName);
+        stmt.executeUpdate();
     }
     
     /**
@@ -216,7 +267,11 @@ public class OrderJDBC
      */
     public void deleteCustomer(String customerId) throws SQLException
     {
-        // TODO: Use a PreparedStatement for this DELETE.
+        // DONE: Use a PreparedStatement for this DELETE.
+        String sql = "DELETE FROM Customer WHERE CustomerId = ?";
+        PreparedStatement stmt = con.prepareStatement(sql);
+        stmt.setString(1, customerId);
+        stmt.executeUpdate();
     }
     
     /**
@@ -226,7 +281,12 @@ public class OrderJDBC
      */
     public void updateCustomer(String customerId, String customerName) throws SQLException
     {
-        // TODO: Use a PreparedStatement for this UPDATE.        
+        // DONE: Use a PreparedStatement for this UPDATE.
+        String sql = "UPDATE Customer SET CustomerName = ? WHERE CustomerId = ?";
+        PreparedStatement stmt = con.prepareStatement(sql);
+        stmt.setString(1, customerName);
+        stmt.setString(2, customerId);
+        stmt.executeUpdate();
     }
     
     /**
@@ -237,7 +297,14 @@ public class OrderJDBC
      */    
     public void newOrder(String orderId, String customerId, String orderDate, String employeeId) throws SQLException
     {
-        // TODO: Use a PreparedStatement for this INSERT.                        
+        // DONE: Use a PreparedStatement for this INSERT.
+         String sql = "INSERT INTO Orders (OrderId, CustomerId, OrderDate, EmployeeId) VALUES (?, ?, ?, ?)";
+        PreparedStatement stmt = con.prepareStatement(sql);
+        stmt.setString(1, orderId);
+        stmt.setString(2, customerId);
+        stmt.setString(3, orderDate);
+        stmt.setString(4, employeeId);
+        stmt.executeUpdate();
     }
     
     /**
@@ -248,7 +315,14 @@ public class OrderJDBC
      */    
     public void newLineItem(String orderId, String productId, int quantity, String price) throws SQLException
     {               
-        // TODO: Use a PreparedStatement for this INSERT.        
+        // DONE: Use a PreparedStatement for this INSERT.
+        String sql = "INSERT INTO OrderedProduct (OrderId, ProductId, Quantity, Price) VALUES (?, ?, ?, ?)";
+        PreparedStatement stmt = con.prepareStatement(sql);
+        stmt.setString(1, orderId);
+        stmt.setString(2, productId);
+        stmt.setInt(3, quantity);
+        stmt.setString(4, price);
+        stmt.executeUpdate();
     }
     
     /**
@@ -259,7 +333,12 @@ public class OrderJDBC
      */    
     public void updateOrderTotal(String orderId, BigDecimal total) throws SQLException
     {               
-        // TODO: Use a PreparedStatement for this UPDATE.        
+        // DONE: Use a PreparedStatement for this UPDATE.    
+        String sql = "UPDATE Orders SET Total = ? WHERE OrderId = ?";
+        PreparedStatement stmt = con.prepareStatement(sql);
+        stmt.setBigDecimal(1, total);
+        stmt.setString(2, orderId);
+        stmt.executeUpdate();
     }	
     
     
@@ -274,8 +353,10 @@ public class OrderJDBC
     public ResultSet query1() throws SQLException
     {
         System.out.println("\nExecuting query #1.");
-        // TODO: Execute the SQL query and return a ResultSet.
-        return null;
+        // DONE: Execute the SQL query and return a ResultSet.
+        String sql = "SELECT p.ProductId FROM Product p LEFT JOIN OrderedProduct op ON p.ProductId = op.ProductId WHERE op.ProductId IS NULL";
+        PreparedStatement stmt = con.prepareStatement(sql);
+        return stmt.executeQuery();
     }
     
     /**
@@ -289,8 +370,10 @@ public class OrderJDBC
     public ResultSet query2() throws SQLException
     {
         System.out.println("\nExecuting query #2.");
-        // TODO: Execute the SQL query and return a ResultSet.
-        return null;   
+        // DONE: Execute the SQL query and return a ResultSet.
+        String sql = "SELECT o.OrderId, o.Total FROM Orders o LEFT JOIN (SELECT OrderId, SUM(Quantity * CAST(Price AS DECIMAL(10, 2))) AS Total FROM OrderedProduct GROUP BY OrderId) op ON o.OrderId = op.OrderId WHERE o.Total != op.Total";
+        PreparedStatement stmt = con.prepareStatement(sql);
+        return stmt.executeQuery();
     }
     
     /**
@@ -309,7 +392,22 @@ public class OrderJDBC
     {
         System.out.println("\nExecuting query #3.");
         // TODO: Execute the SQL query and return a ResultSet.
-        return null;      
+         /**
+     * Return for each customer their id, name and average total order amount for orders starting on January 1, 2024 (inclusive). Only show customers that have placed at least 2 orders.
+     * Sort customers in ascending order by customer id.
+     * Format:
+     * CustomerId, CustomerName, avgTotal
+     * 00001, B. Brown, 489.952000
+     **/
+        String sql = "SELECT c.CustomerId, c.CustomerName, AVG(o.Total) AS avgTotal " +
+                     "FROM Customer c " +
+                     "JOIN Orders o ON c.CustomerId = o.CustomerId " +
+                     "WHERE o.OrderDate >= '2024-01-01' " +
+                     "GROUP BY c.CustomerId, c.CustomerName " +
+                     "HAVING COUNT(o.OrderId) >= 2 " +
+                     "ORDER BY c.CustomerId ASC";
+        PreparedStatement stmt = con.prepareStatement(sql);
+        return stmt.executeQuery();   
     }
     
 	/**
@@ -325,8 +423,21 @@ public class OrderJDBC
 	public ResultSet query4() throws SQLException
 	{
 		System.out.println("\nExecuting query #4.");
-        // TODO: Execute the SQL query and return a ResultSet.
-        return null;	
+        /*  TODO: Execute the SQL query and return a ResultSet.
+         * Return the employees who have had at least 2 distinct orders where some product on the order had quantity >= 5.
+	    * Format:
+	    * EmployeeId, EmployeeName, orderCoun
+        * */
+       String sql = "SELECT e.EmployeeId, e.EmployeeName, COUNT(DISTINCT o.OrderId) AS orderCount " +
+                    "FROM Employee e " +
+                    "JOIN Orders o ON e.EmployeeId = o.EmployeeId " +
+                    "JOIN OrderedProduct op ON o.OrderId = op.OrderId " +
+                    "WHERE op.Quantity >= 5 " +
+                    "GROUP BY e.EmployeeId, e.EmployeeName " +
+                    "HAVING COUNT(DISTINCT o.OrderId) >= 2";
+        
+        PreparedStatement stmt = con.prepareStatement(sql);
+        return stmt.executeQuery();
 	}
 		
 	/*
