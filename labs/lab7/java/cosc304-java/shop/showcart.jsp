@@ -1,11 +1,7 @@
-<%@ page import="java.util.HashMap" %>
-<%@ page import="java.util.Iterator" %>
-<%@ page import="java.util.ArrayList" %>
+<%@ page import="java.sql.*" %>
 <%@ page import="java.text.NumberFormat" %>
-<%@ page import="java.util.Map" %>
-<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ include file="jdbc.jsp" %>
 <%!
-// Escape values before displaying them in HTML. Cart values may come from URL parameters.
 private String escapeHtml(Object value)
 {
     if (value == null)
@@ -27,74 +23,79 @@ private String escapeHtml(Object value)
 <body>
 
 <%
-// Get the current list of products
-@SuppressWarnings({"unchecked"})
-HashMap<String, ArrayList<Object>> productList = (HashMap<String, ArrayList<Object>>) session.getAttribute("productList");
+Integer customerId = (Integer) session.getAttribute("customerId");
 
-if (productList == null || productList.isEmpty())
+if (customerId == null)
 {
-    out.println("<h1>Your shopping cart is empty!</h1>");
+    response.sendRedirect("login.jsp");
+    return;
 }
-else
+
+NumberFormat currFormat = NumberFormat.getCurrencyInstance();
+
+double total = 0;
+boolean hasProducts = false;
+
+try (Connection con = getConnection())
 {
-	NumberFormat currFormat = NumberFormat.getCurrencyInstance();
+    PreparedStatement ps = con.prepareStatement(
+        "SELECT i.productId, p.productName, i.price, i.quantity " +
+        "FROM ordersummary o " +
+        "JOIN incart i ON o.orderId = i.orderId " +
+        "JOIN product p ON i.productId = p.productId " +
+        "WHERE o.customerId = ? AND o.totalAmount IS NULL"
+    );
 
-	out.println("<h1>Your Shopping Cart</h1>");
-	out.print("<form method='post' action='updateshoppingcart.jsp'>");
-	out.print("<table><tr><th>Product Id</th><th>Product Name</th><th>Quantity</th>");
-	out.println("<th>Price</th><th>Subtotal</th><th>Update Quantity</th><th>Update</th></tr>");
+    ps.setInt(1, customerId);
 
-	double total =0;
-	Iterator<Map.Entry<String, ArrayList<Object>>> iterator = productList.entrySet().iterator();
-	while (iterator.hasNext()) 
-	{	Map.Entry<String, ArrayList<Object>> entry = iterator.next();
-		ArrayList<Object> product = (ArrayList<Object>) entry.getValue();
-		if (product.size() < 4)
-		{
-			out.println("Expected product with four entries. Got: "+escapeHtml(product));
-			continue;
-		}
+    try (ResultSet rs = ps.executeQuery())
+    {
+        if (!rs.isBeforeFirst())
+        {
+            out.println("<h1>Your shopping cart is empty!</h1>");
+        }
+        else
+        {
+            hasProducts = true;
 
-		out.print("<tr><td>"+escapeHtml(product.get(0))+"</td>");
-		out.print("<td>"+escapeHtml(product.get(1))+"</td>");
+            out.println("<h1>Your Shopping Cart</h1>");
+            out.print("<form method='post' action='updateshoppingcart.jsp'>");
+            out.print("<table><tr><th>Product Id</th><th>Product Name</th><th>Quantity</th>");
+            out.println("<th>Price</th><th>Subtotal</th><th>Update Quantity</th><th>Update</th></tr>");
 
-		out.print("<td align=\"center\">"+escapeHtml(product.get(3))+"</td>");
-		Object price = product.get(2);
-		Object itemqty = product.get(3);
-		double pr = 0;
-		int qty = 0;
+            while (rs.next())
+            {
+                int id = rs.getInt("productId");
+                String name = rs.getString("productName");
+                double price = rs.getDouble("price");
+                int quantity = rs.getInt("quantity");
 
-		try
-		{
-			pr = Double.parseDouble(price.toString());
-		}
-		catch (Exception e)
-		{
-			out.println("Invalid price for product: "+escapeHtml(product.get(0))+" price: "+escapeHtml(price));
-		}
-		try
-		{
-			qty = Integer.parseInt(itemqty.toString());
-		}
-		catch (Exception e)
-		{
-			out.println("Invalid quantity for product: " + escapeHtml(product.get(0)) + " quantity: " + escapeHtml(itemqty));
-		}		
+                out.print("<tr><td>" + id + "</td>");
+                out.print("<td>" + escapeHtml(name) + "</td>");
+                out.print("<td align=\"center\">" + quantity + "</td>");
+                out.print("<td align=\"right\">" + currFormat.format(price) + "</td>");
+                out.print("<td align=\"right\">" + currFormat.format(price * quantity) + "</td>");
+                out.print("<td><input type='number' name='quantity_" + id + "' value='" + quantity + "' min='0'></td>");
+                out.print("<td><input type='submit' value='Update'></td></tr>");
 
-		out.print("<td align=\"right\">"+currFormat.format(pr)+"</td>");
-		out.print("<td align=\"right\">"+currFormat.format(pr*qty)+"</td>");
-		out.print("<td><input type='number' name='quantity_" + escapeHtml(product.get(0)) + "' value='" + qty + "' min='0'></td>");
-		out.print("<td><input type='submit' value='Update'></td></tr>");
-		total = total +pr*qty;
-	}
-	out.println("<tr><td colspan=\"4\" align=\"right\"><b>Order Total</b></td>"
-			+"<td align=\"right\">"+currFormat.format(total)+"</td></tr>");
-	out.println("</table>");
-	out.println("</form>");
+                total += price * quantity;
+            }
 
-	out.println("<h2><a href=\"checkout.jsp\">Check Out</a></h2>");
+            out.println("<tr><td colspan=\"4\" align=\"right\"><b>Order Total</b></td>"
+                + "<td align=\"right\">" + currFormat.format(total) + "</td></tr>");
+
+            out.println("</table>");
+            out.println("</form>");
+        }
+    }
+}
+
+if (hasProducts)
+{
+    out.println("<h2><a href=\"checkout.jsp\">Check Out</a></h2>");
 }
 %>
+
 <h2><a href="listprod.jsp">Continue Shopping</a></h2>
 </body>
 </html>

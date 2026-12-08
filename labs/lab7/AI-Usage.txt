@@ -2,3 +2,11 @@ Vasilios
 added completed features. used ai to align text.(all .txt files) - https://chatgpt.com/share/6b18559a-8fd0-83e8-85e0-a8d0db57bfbb
 used ai for most to all html throughout project - https://chatgpt.com/share/6b18559a-8fd0-83e8-85e0-a8d0db57bfbb
 added looping that wouldnt crash(sad)(updateshoppingcart.jsp) - https://chatgpt.com/share/6b186a42-7dd8-83e8-a5c7-26a97d088be7
+filled setints in addcart - https://chatgpt.com/share/6b186a42-7dd8-83e8-a5c7-26a97d088be7
+reformatted addcart.jsp (minimal) - https://chatgpt.com/share/6b188369-9f20-83e8-855b-9f01a656eb6c
+rearranged showcart.jsp  -https://chatgpt.com/share/6b1888cd-afe8-83e8-b9e8-423a7e1e6971
+note it also generated some sql sample code, witch i double checked.
+otherwise, it mostly shuffled existing html. 
+updated orders to take from database - https://chatgpt.com/share/6b1893ed-28a0-83e8-8b11-ef3cba9834fe
+note, this was a large piece of code done by ai. i checked the areas it generated
+all other code outside markers was only minimally changed (ai start/end)

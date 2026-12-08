@@ -59,7 +59,8 @@ try (Connection con = getConnection();
 }
 catch (SQLException ex)
 {
-    out.println(ex);
+    response.sendRedirect("/shop/login.jsp");
+    return;
 }
 %>
 

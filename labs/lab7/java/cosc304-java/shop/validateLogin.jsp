@@ -19,7 +19,11 @@ if (username != null && !username.trim().isEmpty() &&
         ps.setString(2, password);
         try (ResultSet rs = ps.executeQuery())
         {
-            validLogin = rs.next();
+            if (rs.next())
+            {
+                validLogin = true;
+                session.setAttribute("customerId", rs.getInt("customerId"));
+            }
         }
     }
     catch (SQLException ex)

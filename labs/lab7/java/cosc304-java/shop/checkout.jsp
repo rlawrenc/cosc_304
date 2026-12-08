@@ -7,11 +7,9 @@
 <body>
 
 <h1>Checkout</h1>
-<p>Enter your customer ID to complete the transaction:</p>
+<p>are you sure you want to place this order?</p>
 
 <form method="post" action="order.jsp">
-    <label for="customerId">Customer ID:</label>
-    <input type="text" id="customerId" name="customerId" required>
     <input type="submit" value="Place Order">
 </form>
 

@@ -1,24 +1,76 @@
-<%@ page import="java.util.HashMap, java.util.ArrayList" %>
+
+<%@ page import="java.sql.*" %>
+<%@ include file="jdbc.jsp" %>
 <%
-    // get the cart
-    @SuppressWarnings("unchecked")
-    HashMap<String, ArrayList<Object>> productList =
-        (HashMap<String, ArrayList<Object>>) session.getAttribute("productList");
+    // Get the current shopping cart
+    Integer customerId = (Integer) session.getAttribute("customerId");
 
-    if (productList != null){
-        // Update product quantities
-        ArrayList<String> ids = new ArrayList<>(productList.keySet());
+    if (customerId == null)
+    {
+        response.sendRedirect("login.jsp");
+        return;
+    }
 
-        for (String id : ids){
-            String value = request.getParameter("quantity_" + id);
+    try (Connection con = getConnection())
+    {
+        // Get the current shopping cart
+        PreparedStatement ps = con.prepareStatement(
+            "SELECT orderId FROM ordersummary WHERE customerId = ? AND totalAmount IS NULL"
+        );
+        ps.setInt(1, customerId);
 
-            if (value != null){
-                int quantity = Integer.parseInt(value);
+        int orderId = -1;
 
-                if (quantity == 0)
-                    productList.remove(id);
-                else
-                    productList.get(id).set(3, quantity);
+        try (ResultSet rs = ps.executeQuery())
+        {
+            if (rs.next())
+                orderId = rs.getInt("orderId");
+        }
+
+        if (orderId != -1)
+        {
+            // Update product quantities
+            ps = con.prepareStatement(
+                "SELECT productId FROM incart WHERE orderId = ?"
+            );
+            ps.setInt(1, orderId);
+
+            java.util.ArrayList<Integer> ids = new java.util.ArrayList<>();
+
+            try (ResultSet rs = ps.executeQuery())
+            {
+                while (rs.next())
+                    ids.add(rs.getInt("productId"));
+            }
+
+            for (Integer id : ids)
+            {
+                String value = request.getParameter("quantity_" + id);
+
+                if (value != null)
+                {
+                    int quantity = Integer.parseInt(value);
+
+                    if (quantity == 0)
+                    {
+                        ps = con.prepareStatement(
+                            "DELETE FROM incart WHERE orderId = ? AND productId = ?"
+                        );
+                        ps.setInt(1, orderId);
+                        ps.setInt(2, id);
+                    }
+                    else
+                    {
+                        ps = con.prepareStatement(
+                            "UPDATE incart SET quantity = ? WHERE orderId = ? AND productId = ?"
+                        );
+                        ps.setInt(1, quantity);
+                        ps.setInt(2, orderId);
+                        ps.setInt(3, id);
+                    }
+
+                    ps.executeUpdate();
+                }
             }
         }
     }

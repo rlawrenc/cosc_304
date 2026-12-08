@@ -1,10 +1,7 @@
 
-<%@ page import="java.util.HashMap, java.util.ArrayList" %>
+<%@ page import="java.util.HashMap, java.util.ArrayList, java.sql.*" %>
+<%@ include file="jdbc.jsp" %>
 <%
-    // For this lab, we accept the product name and price from the request.
-    // In a real web store, the server should use the product ID to retrieve
-    // and verify the name and price from the database, since users can modify URL parameters.
-    // Get product information from request
     String id = request.getParameter("id");
     String name = request.getParameter("name");
     String price = request.getParameter("price");
@@ -15,31 +12,65 @@
         return;
     }
 
-    // Get the current shopping cart from the session
-    @SuppressWarnings("unchecked")
-    HashMap<String, ArrayList<Object>> productList =
-        (HashMap<String, ArrayList<Object>>) session.getAttribute("productList");
+    Integer customerId = (Integer) session.getAttribute("customerId");
 
-    if (productList == null)
-        productList = new HashMap<>();
-
-    // Each product contains: ID, name, price, quantity
-    if (productList.containsKey(id))
+    if (customerId == null)
     {
-        ArrayList<Object> product = productList.get(id);
-        int quantity = (Integer) product.get(3);
-        product.set(3, quantity + 1);
-    }
-    else
-    {
-        ArrayList<Object> product = new ArrayList<>();
-        product.add(id);
-        product.add(name);
-        product.add(price);
-        product.add(1);
-        productList.put(id, product);
+        response.sendRedirect("login.jsp");
+        return;
     }
 
-    session.setAttribute("productList", productList);
+    try (Connection con = getConnection())
+    {
+        // Get existing cart
+        PreparedStatement ps = con.prepareStatement(
+            "SELECT orderId FROM ordersummary WHERE customerId = ? AND totalAmount IS NULL"
+        );
+        ps.setInt(1, customerId);
+
+        int orderId = -1;
+
+        try (ResultSet rs = ps.executeQuery())
+        {
+            if (rs.next())
+                orderId = rs.getInt("orderId");
+        }
+
+        // Create cart if needed
+        if (orderId == -1)
+        {
+            ps = con.prepareStatement(
+                "INSERT INTO ordersummary (customerId, orderDate) VALUES (?, GETDATE())",
+                Statement.RETURN_GENERATED_KEYS// learned from online resources, lost page 
+            );
+            ps.setInt(1, customerId);
+            ps.executeUpdate();
+
+            try (ResultSet rs = ps.getGeneratedKeys())
+            {
+                if (rs.next())
+                    orderId = rs.getInt(1);
+            }
+        }
+
+        // Add product or increase quantity
+        ps = con.prepareStatement(
+            "IF EXISTS (SELECT * FROM incart WHERE orderId = ? AND productId = ?) " +
+            "UPDATE incart SET quantity = quantity + 1 WHERE orderId = ? AND productId = ? " +
+            "ELSE INSERT INTO incart VALUES (?, ?, ?, 1, ?)"//if not already in cart, add to cart with quantity 1
+        );
+
+        ps.setInt(1, orderId);
+        ps.setInt(2, Integer.parseInt(id));
+        ps.setInt(3, orderId);
+        ps.setInt(4, Integer.parseInt(id));
+        ps.setInt(5, orderId);
+        ps.setInt(6, customerId);
+        ps.setInt(7, Integer.parseInt(id));
+        ps.setBigDecimal(8, new java.math.BigDecimal(price));
+
+        ps.executeUpdate();
+    }
+
     response.sendRedirect("showcart.jsp");
 %>

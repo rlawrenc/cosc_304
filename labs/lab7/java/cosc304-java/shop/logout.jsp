@@ -3,5 +3,4 @@
 session.removeAttribute("authenticatedUser");
 session.removeAttribute("loginMessage");
 response.sendRedirect("index.jsp");
-return;
 %>
