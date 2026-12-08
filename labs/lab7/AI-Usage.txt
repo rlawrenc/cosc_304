@@ -1,2 +1,4 @@
 Vasilios
-added completed features. used ai to align text. - https://chatgpt.com/share/6b18559a-8fd0-83e8-85e0-a8d0db57bfbb
+added completed features. used ai to align text.(all .txt files) - https://chatgpt.com/share/6b18559a-8fd0-83e8-85e0-a8d0db57bfbb
+used ai for most to all html throughout project - https://chatgpt.com/share/6b18559a-8fd0-83e8-85e0-a8d0db57bfbb
+added looping that wouldnt crash(sad)(updateshoppingcart.jsp) - https://chatgpt.com/share/6b186a42-7dd8-83e8-a5c7-26a97d088be7

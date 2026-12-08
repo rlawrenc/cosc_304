@@ -26,7 +26,7 @@ Additional Development Features
 Advanced product search, filtering, sorting            Product        3                TODO
 Product reviews and validation                         Product        4                TODO
 Personalized product recommendations                   Product        4                TODO
-Cart quantity updates and removing items               Cart           3                TODO-v
+Cart quantity updates and removing items               Cart           3                DONE-v
 Cart stored in database between sessions               Cart           3                TODO-v
 User registration and account editing                  Customer       4                TODO
 Email verification and password reset                  Customer       4                TODO

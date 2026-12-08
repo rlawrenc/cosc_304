@@ -10,10 +10,14 @@
 <body>
 <h1>Search for the products you want to buy:</h1>
 <form method="get" action="listprod.jsp">
-<input type="text" name="productName" size="50">
-<input type="submit" value="Submit">
-<input type="reset" value="Reset"> (Leave blank for all products)
+    <input type="text" name="productName" size="50">
+    <input type="submit" value="Submit">
+    <input type="reset" value="Reset"> (Leave blank for all products)
 </form>
+<form action="showcart.jsp">
+    <input type="submit" value="View Cart">
+</form>
+
 
 <%
 String name = request.getParameter("productName");//get the users search in the input
