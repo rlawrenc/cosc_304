@@ -1,0 +1,174 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f3f5f8;
+    color: #263445;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.5;
+}
+
+a {
+    color: #1769aa;
+}
+
+a:hover {
+    color: #104c7d;
+}
+
+.page-shell {
+    width: min(100% - 2rem, 860px);
+    margin: 2.5rem auto;
+}
+
+.page-shell h1,
+.page-shell h2 {
+    color: #1b2b3b;
+}
+
+.page-shell h1 {
+    margin: 0 0 1.5rem;
+    font-size: 2rem;
+}
+
+.account-form,
+.order-card,
+.status-message,
+.empty-state {
+    border: 1px solid #dce3eb;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 3px 12px rgb(26 45 68 / 6%);
+}
+
+.account-form {
+    padding: 1.5rem;
+}
+
+.account-identity {
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #e8edf2;
+    font-size: 1rem;
+}
+
+.account-field {
+    display: grid;
+    grid-template-columns: minmax(130px, 190px) minmax(0, 1fr);
+    align-items: center;
+    gap: 1rem;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.account-field label {
+    font-weight: 600;
+}
+
+.account-field input,
+.account-field select {
+    width: 100%;
+    min-width: 0;
+    padding: 0.65rem 0.75rem;
+    border: 1px solid #bdc9d6;
+    border-radius: 6px;
+    color: #263445;
+    font: inherit;
+}
+
+.account-value {
+    overflow-wrap: anywhere;
+}
+
+.account-form button {
+    margin: 1rem 0.5rem 0 0;
+}
+
+.account-form button,
+.orders-page button {
+    padding: 0.65rem 1rem;
+    border: 0;
+    border-radius: 6px;
+    background: #1769aa;
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.account-form button:hover,
+.orders-page button:hover {
+    background: #104c7d;
+}
+
+.status-message {
+    margin-bottom: 1rem;
+    padding: 0.85rem 1rem;
+    border-left: 4px solid #1769aa;
+}
+
+.orders-page > h1 {
+    margin-bottom: 1.5rem;
+}
+
+.order-card {
+    margin-bottom: 1rem;
+    padding: 1.25rem 1.5rem;
+}
+
+.order-card > p {
+    margin: 0.35rem 0;
+}
+
+.order-card > p:first-child {
+    margin-bottom: 0.75rem;
+    color: #1b2b3b;
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.order-section {
+    margin-top: 1rem;
+    border-top: 1px solid #e8edf2;
+}
+
+.order-section summary {
+    padding: 0.8rem 0;
+    color: #1769aa;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.order-section p {
+    margin: 0.4rem 0;
+}
+
+.order-section[open] {
+    padding-bottom: 0.5rem;
+}
+
+.empty-state {
+    padding: 1rem 1.25rem;
+}
+
+.page-footer {
+    margin-top: 1.5rem;
+}
+
+@media (max-width: 560px) {
+    .page-shell {
+        width: min(100% - 1rem, 860px);
+        margin: 1rem auto;
+    }
+
+    .account-form,
+    .order-card {
+        padding: 1rem;
+    }
+
+    .account-field {
+        grid-template-columns: 1fr;
+        gap: 0.35rem;
+    }
+}

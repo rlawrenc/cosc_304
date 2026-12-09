@@ -28,7 +28,7 @@ Product reviews and validation                         Product        4         
 Personalized product recommendations                   Product        4                TODO
 Cart quantity updates and removing items               Cart           3                DONE-v
 Cart stored in database between sessions               Cart           3                DONE-v
-User registration and account editing                  Customer       4                TODO
+User registration and account editing                  Customer       4                DONE-a
 Email verification and password reset                  Customer       4                TODO
 Authenticated checkout with payment and shipping info  Cart           3                DONE-v(card info is not stored)
 View and update warehouse inventory                    Admin          5                TODO
