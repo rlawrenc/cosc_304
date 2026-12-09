@@ -10,3 +10,5 @@ otherwise, it mostly shuffled existing html.
 updated orders to take from database - https://chatgpt.com/share/6b1893ed-28a0-83e8-8b11-ef3cba9834fe
 note, this was a large piece of code done by ai. i checked the areas it generated
 all other code outside markers was only minimally changed (ai start/end)
+ai made html on checkout page - https://chatgpt.com/share/6b189ec2-3670-83e8-9be9-2bc12c9e5f38
+ai completed the rest of html formatting and error messages (small) - https://chatgpt.com/share/6b189ef5-96e4-83e8-8531-ddf9cf776276

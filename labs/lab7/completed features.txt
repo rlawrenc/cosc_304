@@ -16,7 +16,7 @@ Use your own products rather than the sample products from Labs 7 and 8.
 Product listing, search, and product details           Lab 7          3                DONE
 Shopping cart, checkout, and ordering                  Lab 7          4                DONE
 User login/logout and customer order history           Lab 7 + 8      2                DONE
-Product page with images                               Lab 8          2                DONE
+Product page with images                               Lab 8          2                NO
 Administrator sales reporting                          Lab 8          2                DONE
 Transactional shipping and inventory updates           Lab 8          2                DONE
 
@@ -27,15 +27,15 @@ Advanced product search, filtering, sorting            Product        3         
 Product reviews and validation                         Product        4                TODO
 Personalized product recommendations                   Product        4                TODO
 Cart quantity updates and removing items               Cart           3                DONE-v
-Cart stored in database between sessions               Cart           3                TODO-v
+Cart stored in database between sessions               Cart           3                DONE-v
 User registration and account editing                  Customer       4                TODO
 Email verification and password reset                  Customer       4                TODO
-Authenticated checkout with payment and shipping info  Cart           3                TODO
+Authenticated checkout with payment and shipping info  Cart           3                DONE-v(card info is not stored)
 View and update warehouse inventory                    Admin          5                TODO
 Administrator product management (add/edit/delete)     Admin          5                TODO
 Advanced reporting with charts                         Admin          4                TODO
-AJAX or substantial client-side interactivity          UI             4                TODO
-Significant UI/navigation improvements                 UI             Up to 4           TODO
+AJAX or substantial client-side interactivity          UI             4                NOPE
+Significant UI/navigation improvements                 UI             Up to 4          TODO
 Cannot double count with AJAX category
 Other approved features                               Up to 10
 Instructor/TA approval required. Max 5 points per feature, 10 points total.            NOPE
