@@ -29,3 +29,9 @@ Files: account.jsp, orders.jsp, css/account-orders.css
 Agent: Copilot Fusion
 Model: gpt-6-luna
 Prompt: Please clean up the styling of orders.jsp and account.jsp. It doesn't have to be fancy, just neatly styled
+
+Completed advanced filtering feature with AI
+Files: `listprod.jsp`, `css/product-list.css`
+Agent: Copilot Fusion
+Model: gpt-6-luna
+Prompt: Refine the product list page to have advanced search, filtering, and sorting capabilities. Products should be able to be searched by name and description. Products should be able to be filtered by one or more category, by price, and by availability. Products should be able to be sorted on any column, defaulting to product id ascending. Please style it similarly to `account.jsp` and `orders.jsp`.

@@ -23,7 +23,7 @@ Transactional shipping and inventory updates           Lab 8          2         
 
 Additional Development Features
 ----------------------------------------------------------------------------------------------------------------
-Advanced product search, filtering, sorting            Product        3                TODO
+Advanced product search, filtering, sorting            Product        3                DONE-a
 Product reviews and validation                         Product        4                TODO
 Personalized product recommendations                   Product        4                TODO
 Cart quantity updates and removing items               Cart           3                DONE-v

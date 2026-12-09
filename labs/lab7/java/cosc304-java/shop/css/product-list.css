@@ -1,0 +1,235 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f3f5f8;
+    color: #263445;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.5;
+}
+
+a {
+    color: #1769aa;
+}
+
+a:hover {
+    color: #104c7d;
+}
+
+.page-shell {
+    width: min(100% - 2rem, 1200px);
+    margin: 2.5rem auto;
+}
+
+.product-page h1 {
+    margin: 0 0 0.5rem;
+    color: #1b2b3b;
+    font-size: 2rem;
+}
+
+.page-intro {
+    margin: 0 0 1.5rem;
+    color: #526274;
+}
+
+.product-search {
+    display: grid;
+    grid-template-columns: minmax(240px, 280px) minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.filter-sidebar {
+    position: sticky;
+    top: 1rem;
+    border: 1px solid #dce3eb;
+    border-radius: 10px;
+    padding: 1.25rem;
+    background: #fff;
+    box-shadow: 0 3px 12px rgb(26 45 68 / 6%);
+}
+
+.filter-sidebar h2 {
+    margin: 0 0 1rem;
+    color: #1b2b3b;
+    font-size: 1.25rem;
+}
+
+.filter-group {
+    min-width: 0;
+    margin: 0 0 1rem;
+    padding: 0;
+    border: 0;
+}
+
+.filter-group legend,
+.filter-group > label:first-child {
+    margin-bottom: 0.45rem;
+    font-weight: 600;
+}
+
+.filter-group label {
+    display: block;
+    margin: 0.35rem 0;
+}
+
+.filter-group input[type="search"],
+.filter-group input[type="number"] {
+    max-width: 100%;
+    padding: 0.6rem 0.7rem;
+    border: 1px solid #bdc9d6;
+    border-radius: 6px;
+    color: #263445;
+    font: inherit;
+}
+
+.filter-group input[type="search"] {
+    width: 100%;
+}
+
+.filter-group input[type="checkbox"] {
+    margin-right: 0.4rem;
+    accent-color: #1769aa;
+}
+
+.price-input {
+    width: 100%;
+}
+
+.filter-sidebar button,
+.sort-controls button {
+    border: 0;
+    border-radius: 6px;
+    background: #1769aa;
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.filter-sidebar button {
+    width: 100%;
+    padding: 0.65rem 0.8rem;
+}
+
+.filter-sidebar button:hover,
+.sort-controls button:hover {
+    background: #104c7d;
+}
+
+.filter-sidebar > a {
+    display: inline-block;
+    margin-top: 0.75rem;
+}
+
+.filter-sidebar p {
+    margin: 0.5rem 0 0;
+}
+
+.results {
+    min-width: 0;
+    overflow-x: auto;
+    border: 1px solid #dce3eb;
+    border-radius: 10px;
+    padding: 1.25rem;
+    background: #fff;
+    box-shadow: 0 3px 12px rgb(26 45 68 / 6%);
+}
+
+.results > p:first-child {
+    margin-top: 0;
+    color: #526274;
+}
+
+.results table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 700px;
+}
+
+.results th,
+.results td {
+    border-bottom: 1px solid #e3e9ef;
+    padding: 0.7rem;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.results th {
+    background: #f3f6f9;
+    color: #263445;
+    font-size: 0.9rem;
+}
+
+.results tbody tr:hover {
+    background: #f7f9fb;
+}
+
+.results tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.results tbody td:last-child a {
+    display: inline-block;
+    border-radius: 6px;
+    padding: 0.4rem 0.65rem;
+    background: #1769aa;
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.results tbody td:last-child a:hover {
+    background: #104c7d;
+}
+
+.sort-controls {
+    display: flex;
+    gap: 0.25rem;
+    margin-top: 0.35rem;
+}
+
+.sort-controls button {
+    min-width: 2rem;
+    padding: 0.2rem 0.4rem;
+    font-size: 0.85rem;
+}
+
+.filter-error {
+    margin: 0 0 1rem;
+    border: 1px solid #edc5c5;
+    border-left: 4px solid #b42318;
+    border-radius: 6px;
+    padding: 0.75rem 1rem;
+    background: #fff5f5;
+    color: #8c1d18;
+    font-weight: 600;
+}
+
+.product-page :focus-visible {
+    outline: 3px solid #8cc8f2;
+    outline-offset: 2px;
+}
+
+@media (max-width: 700px) {
+    .page-shell {
+        width: min(100% - 1rem, 1200px);
+        margin: 1rem auto;
+    }
+
+    .product-search {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .filter-sidebar {
+        position: static;
+    }
+
+    .results {
+        padding: 0.75rem;
+    }
+}
