@@ -141,7 +141,8 @@ CREATE TABLE review (
     reviewDate          DATETIME NOT NULL DEFAULT GETDATE(),   
     customerId          INT NOT NULL,
     productId           INT NOT NULL,
-    reviewComment       VARCHAR(1000),          
+    reviewComment       VARCHAR(1000),
+    verified            BIT NOT NULL DEFAULT 0,
     PRIMARY KEY (reviewId),
     FOREIGN KEY (customerId) REFERENCES customer(customerId)
         ON UPDATE CASCADE ON DELETE CASCADE,
