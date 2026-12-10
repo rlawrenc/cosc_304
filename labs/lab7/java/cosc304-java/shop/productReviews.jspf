@@ -1,0 +1,135 @@
+<%
+String reviewPageValue = request.getParameter("reviewPage");
+int reviewPage = 1;
+boolean invalidReviewPage = false;
+if (reviewPageValue != null) {
+    try {
+        reviewPage = Integer.parseInt(reviewPageValue);
+        if (reviewPage < 1) {
+            reviewPage = 1;
+            invalidReviewPage = true;
+        }
+    } catch (NumberFormatException e) {
+        invalidReviewPage = true;
+    }
+}
+
+int reviewsPerPage = 5;
+int totalReviews = 0;
+int totalReviewPages = 0;
+List<Map<String, Object>> productReviews = new ArrayList<>();
+String reviewLoadError = null;
+try (Connection reviewsConnection = getConnection()) {
+    String countReviewsSQL = "SELECT COUNT(*) FROM review WHERE productId = ?";
+    try (PreparedStatement countReviewsStatement = reviewsConnection.prepareStatement(countReviewsSQL)) {
+        countReviewsStatement.setInt(1, productId);
+        try (ResultSet countResult = countReviewsStatement.executeQuery()) {
+            if (countResult.next()) {
+                totalReviews = countResult.getInt(1);
+            }
+        }
+    }
+
+    totalReviewPages = (totalReviews + reviewsPerPage - 1) / reviewsPerPage;
+    if (totalReviewPages == 0) {
+        reviewPage = 1;
+    } else if (reviewPage > totalReviewPages) {
+        reviewPage = totalReviewPages;
+    }
+    int reviewOffset = (reviewPage - 1) * reviewsPerPage;
+
+    String getReviewsSQL = """
+        SELECT r.reviewRating, r.reviewDate, r.reviewComment, r.verified, c.firstName, c.lastName
+        FROM review r
+        JOIN customer c ON c.customerId = r.customerId
+        WHERE r.productId = ?
+        ORDER BY r.reviewDate DESC, r.reviewId DESC
+        OFFSET ? ROWS FETCH NEXT ? ROWS ONLY
+    """;
+    try (PreparedStatement reviewsStatement = reviewsConnection.prepareStatement(getReviewsSQL)) {
+        reviewsStatement.setInt(1, productId);
+        reviewsStatement.setInt(2, reviewOffset);
+        reviewsStatement.setInt(3, reviewsPerPage);
+        try (ResultSet reviewsResult = reviewsStatement.executeQuery()) {
+            while (reviewsResult.next()) {
+                Map<String, Object> review = new HashMap<>();
+                review.put("reviewRating", reviewsResult.getInt("reviewRating"));
+                review.put("reviewDate", reviewsResult.getTimestamp("reviewDate"));
+                review.put("reviewComment", reviewsResult.getString("reviewComment"));
+                boolean verified = reviewsResult.getBoolean("verified");
+                if (reviewsResult.wasNull()) {
+                    verified = false;
+                }
+                review.put("verified", verified);
+                review.put("firstName", reviewsResult.getString("firstName"));
+                review.put("lastName", reviewsResult.getString("lastName"));
+                productReviews.add(review);
+            }
+        }
+    }
+} catch (SQLException e) {
+    log("Unable to load product reviews", e);
+    reviewLoadError = "Unable to load reviews right now. Please try again later.";
+}
+
+DateFormat reviewDateFormat = DateFormat.getDateTimeInstance(
+    DateFormat.MEDIUM, DateFormat.SHORT, Locale.CANADA);
+%>
+<section class="product-reviews" aria-labelledby="product-reviews-title">
+    <h2 id="product-reviews-title">Customer Reviews</h2>
+    <% if (invalidReviewPage) { %>
+        <p class="reviews-notice" role="status">Invalid review page; showing the first page.</p>
+    <% } %>
+    <% if (reviewLoadError != null) { %>
+        <p class="reviews-error" role="alert"><%= escapeHtml(reviewLoadError) %></p>
+    <% } else if (totalReviews == 0) { %>
+        <p class="reviews-empty">No reviews have been submitted for this product yet.</p>
+    <% } else { %>
+        <p class="reviews-summary">
+            Showing <%= (reviewPage - 1) * reviewsPerPage + 1 %>-<%= (reviewPage - 1) * reviewsPerPage + productReviews.size() %>
+            of <%= totalReviews %> reviews
+        </p>
+        <div class="review-list">
+            <% for (Map<String, Object> review : productReviews) {
+                int rating = (Integer) review.get("reviewRating");
+                Timestamp reviewDate = (Timestamp) review.get("reviewDate");
+                String reviewerName = (String) review.get("firstName") + " "
+                    + (String) review.get("lastName");
+                String reviewComment = (String) review.get("reviewComment");
+                boolean verified = (Boolean) review.get("verified");
+            %>
+                <article class="submitted-review">
+                    <header class="submitted-review-header">
+                        <div class="submitted-review-rating" role="img"
+                            aria-label="<%= rating %> out of 5 stars">
+                            <% for (int star = 1; star <= 5; star++) { %>
+                                <span class="<%= star <= rating ? "filled" : "" %>" aria-hidden="true">&#9733;</span>
+                            <% } %>
+                        </div>
+                        <div class="submitted-review-meta">
+                            <span class="review-verification <%= verified ? "verified" : "unverified" %>">
+                                <%= verified ? "Verified purchase" : "Not verified" %>
+                            </span>
+                            <time datetime="<%= reviewDate.toInstant() %>">
+                                <%= reviewDateFormat.format(reviewDate) %>
+                            </time>
+                        </div>
+                    </header>
+                    <p class="submitted-review-author"><%= escapeHtml(reviewerName) %></p>
+                    <p class="submitted-review-comment"><%= escapeHtml(reviewComment) %></p>
+                </article>
+            <% } %>
+        </div>
+        <% if (totalReviewPages > 1) { %>
+            <nav class="review-pagination" aria-label="Review pages">
+                <% if (reviewPage > 1) { %>
+                    <a href="product.jsp?id=<%= productId %>&amp;reviewPage=<%= reviewPage - 1 %>">Previous 5</a>
+                <% } %>
+                <span>Page <%= reviewPage %> of <%= totalReviewPages %></span>
+                <% if (reviewPage < totalReviewPages) { %>
+                    <a href="product.jsp?id=<%= productId %>&amp;reviewPage=<%= reviewPage + 1 %>">Next 5</a>
+                <% } %>
+            </nav>
+        <% } %>
+    <% } %>
+</section>

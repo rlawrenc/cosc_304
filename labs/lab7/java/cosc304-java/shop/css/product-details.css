@@ -120,6 +120,142 @@
     background: #fff;
 }
 
+.product-reviews {
+    margin-top: 2rem;
+    border: 1px solid #dce3eb;
+    border-radius: 10px;
+    padding: 1.5rem;
+    background: #fff;
+    box-shadow: 0 3px 12px rgb(26 45 68 / 6%);
+}
+
+.product-reviews h2 {
+    margin: 0 0 1rem;
+    color: #1b2b3b;
+    font-size: 1.5rem;
+}
+
+.reviews-summary {
+    margin: 0 0 0.75rem;
+    color: #526274;
+    font-size: 0.9rem;
+}
+
+.reviews-empty,
+.reviews-notice,
+.reviews-error {
+    margin: 0;
+    border-radius: 6px;
+    padding: 0.75rem 1rem;
+}
+
+.reviews-empty,
+.reviews-notice {
+    background: #f3f6f9;
+    color: #526274;
+}
+
+.reviews-error {
+    border-left: 4px solid #b42318;
+    background: #fff5f5;
+    color: #8c1d18;
+}
+
+.review-list {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.submitted-review {
+    border: 1px solid #dce3eb;
+    border-radius: 8px;
+    padding: 1rem;
+    background: #f7f9fb;
+}
+
+.submitted-review-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.4rem 1rem;
+    align-items: center;
+}
+
+.submitted-review-rating {
+    color: #bdc9d6;
+    font-size: 1.2rem;
+    letter-spacing: 0.08em;
+}
+
+.submitted-review-rating .filled {
+    color: #f5a623;
+}
+
+.submitted-review-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.4rem 0.75rem;
+}
+
+.review-verification {
+    border-radius: 999px;
+    padding: 0.2rem 0.6rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.review-verification.verified {
+    background: #e7f4e8;
+    color: #216e39;
+}
+
+.review-verification.unverified {
+    background: #edf1f5;
+    color: #526274;
+}
+
+.submitted-review-meta time {
+    color: #526274;
+    font-size: 0.875rem;
+}
+
+.submitted-review-author {
+    margin: 0.5rem 0 0;
+    color: #1b2b3b;
+    font-weight: 600;
+}
+
+.submitted-review-comment {
+    margin: 0.35rem 0 0;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.review-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+}
+
+.review-pagination a {
+    border-radius: 6px;
+    padding: 0.45rem 0.75rem;
+    background: #1769aa;
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.review-pagination a:hover {
+    background: #104c7d;
+}
+
 .product-page-error {
     border-color: #edc5c5;
     border-left-color: #b42318;
@@ -138,6 +274,10 @@
     .product-detail-card {
         grid-template-columns: 1fr;
         gap: 1.25rem;
+        padding: 1rem;
+    }
+
+    .product-reviews {
         padding: 1rem;
     }
 

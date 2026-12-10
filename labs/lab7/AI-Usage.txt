@@ -37,25 +37,31 @@ Model: gpt-6-luna
 Prompt: Refine the product list page to have advanced search, filtering, and sorting capabilities. Products should be able to be searched by name and description. Products should be able to be filtered by one or more category, by price, and by availability. Products should be able to be sorted on any column, defaulting to product id ascending. Please style it similarly to `account.jsp` and `orders.jsp`.
 
 Improved review page and product validation
-Files review.jsp, createReview.jsp
+Files: review.jsp, createReview.jsp
 Agent: Copilot Fusion
 Model: gpt-6-luna
 Prompt: Change the review page to hide the form and prevent submission if the product id is not valid.
 
 Improved review page styling
-Files review.jsp, css/review.css
+Files: review.jsp, css/review.css
 Agent: Copilot Fusion
 Model: gpt-6-luna
 Prompt: Improve the styling of the review page to be similar to existing styles. The review rating should allow the user to click on the number of stars they wish to review the product. The user should also be informed of the maximum number of characters they can use for thier review.
 
 Clean up review process
-Files reviewForm.jspf, createReview.jsp, product.jsp, css/review.css
+Files: reviewForm.jspf, createReview.jsp, product.jsp, css/review.css
 Agent: Copilot Fusion
 Model: gpt-6-luna
 Prompt: Move the review form to be displayed underneath a product's details. 
 
 Improve styling for product details
-Files product.jsp, reviewForm.jspf, product-details.css, review.css
+Files product.jsp, reviewForm.jspf, css/product-details.css, review.css
 Agent: Copilot Fusion
 Model: gpt-6-luna
 Prompt: Improve the styling of the product details page to be similar to existing stylings.
+
+Display product reviews on product details page
+Files: product.jsp, productReview.jspf, css/product-details.css
+Agent: Copilor Fusion
+Model: gpt-6-luna
+Prompt: List submitted reviews under the product's details. Limit to 5, but add funcitonality to continue viewing the next 5 orders. Order by review date (most recent first). Add indicatior if the review is verified.

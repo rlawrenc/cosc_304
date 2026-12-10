@@ -1,4 +1,4 @@
-<%@ page import="java.sql.*,java.math.BigDecimal,java.text.NumberFormat,java.util.Locale" %>
+<%@ page import="java.sql.*,java.math.BigDecimal,java.text.DateFormat,java.text.NumberFormat,java.util.*" %>
 <%@ page import="java.net.URLEncoder,java.nio.charset.StandardCharsets" %>
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ include file="jdbc.jsp" %>
@@ -122,6 +122,7 @@ if (productId > 0)
             <% } %>
         </div>
     </section>
+<%@ include file="productReviews.jspf" %>
 <%@ include file="reviewForm.jspf" %>
 <% } %>
 <nav class="product-page-footer" aria-label="Product navigation">
