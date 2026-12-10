@@ -4,6 +4,18 @@
 <%
 request.setCharacterEncoding("UTF-8");
 
+String productIdValue = request.getParameter("productId");
+Integer productId = null;
+if (productIdValue != null) {
+    try {
+        int parsedProductId = Integer.parseInt(productIdValue.trim());
+        if (parsedProductId > 0) {
+            productId = parsedProductId;
+        }
+    } catch (NumberFormatException ignored) { }
+}
+String returnUrl = productId == null ? "product.jsp" : "product.jsp?id=" + productId;
+
 Set<String> requiredFields = Set.of("productId", "reviewText", "rating");
 HashMap<String, String> formData = new HashMap<>();
 
@@ -11,21 +23,15 @@ for (String field : requiredFields) {
     String value = request.getParameter(field);
     if (value == null || value.trim().isEmpty()) {
         session.setAttribute("reviewCreationMessage", "All fields are required.");
-        response.sendRedirect("review.jsp");
+        response.sendRedirect(returnUrl);
         return;
     }
     formData.put(field, value.trim());
 }
 
-int productId;
-try {
-    productId = Integer.parseInt(formData.get("productId"));
-    if (productId <= 0) {
-        throw new NumberFormatException();
-    }
-} catch (NumberFormatException e) {
+if (productId == null) {
     session.setAttribute("reviewCreationMessage", "Please select a valid product.");
-    response.sendRedirect("review.jsp");
+    response.sendRedirect(returnUrl);
     return;
 }
 
@@ -33,13 +39,13 @@ boolean reviewCreated = false;
 
 if (!formData.get("rating").matches("[1-5]")) {
     session.setAttribute("reviewCreationMessage", "Rating must be a number between 1 and 5.");
-    response.sendRedirect("review.jsp");
+    response.sendRedirect(returnUrl);
     return;
 }
 
 if (formData.get("reviewText").length() > 1000) {
     session.setAttribute("reviewCreationMessage", "Review text must not exceed 1000 characters.");
-    response.sendRedirect("review.jsp");
+    response.sendRedirect(returnUrl);
     return;
 }
 
@@ -50,13 +56,13 @@ try(Connection con = getConnection()) {
         try (ResultSet rs = checkProductStmt.executeQuery()) {
             if (!rs.next()) {
                 session.setAttribute("reviewCreationMessage", "Product not found. Please select a product to review.");
-                response.sendRedirect("review.jsp");
+                response.sendRedirect(returnUrl);
                 return;
             }
         }
     }
 
-    String username = (String) session.getAttribute("username");
+    String username = (String) session.getAttribute("authenticatedUser");
     Integer customerId = -1;
     String getCustomerIdSQL = "SELECT customerId FROM customer WHERE userid = ?";
     try (PreparedStatement getCustomerIdStmt = con.prepareStatement(getCustomerIdSQL)) {
@@ -66,7 +72,7 @@ try(Connection con = getConnection()) {
                 customerId = rs.getInt("customerId");
             } else {
                 session.setAttribute("reviewCreationMessage", "User not found.");
-                response.sendRedirect("review.jsp");
+                response.sendRedirect(returnUrl);
                 return;
             }
         }
@@ -108,10 +114,10 @@ try(Connection con = getConnection()) {
 }
 if (reviewCreated) {
     session.setAttribute("reviewCreationMessage", "Review created successfully.");
-    response.sendRedirect("productDetails.jsp?productId=" + formData.get("productId"));
+    response.sendRedirect(returnUrl);
 } else {
     session.setAttribute("reviewCreationMessage", "Failed to create review. Please try again.");
-    response.sendRedirect("review.jsp");
+    response.sendRedirect(returnUrl);
 }
 return;
 %>

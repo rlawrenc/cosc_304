@@ -1,0 +1,53 @@
+<% if (productFound) { %>
+<section class="product-review-section" aria-labelledby="review-form-title">
+    <h2 id="review-form-title">Write a Review</h2>
+    <% if (session.getAttribute("authenticatedUser") == null) { %>
+        <p class="review-login-message">
+            <a href="login.jsp">Log in</a> to leave a review.
+        </p>
+    <% } else { %>
+        <form method="post" action="createReview.jsp" class="review-form">
+            <input type="hidden" name="productId" value="<%= productId %>">
+            <div class="review-text-field">
+                <label for="reviewText">Your review</label>
+                <div class="review-input">
+                    <textarea id="reviewText" name="reviewText" maxlength="1000"
+                        aria-describedby="review-character-count" required></textarea>
+                    <p class="character-count" id="review-character-count" aria-live="polite" aria-atomic="true">
+                        0 / 1000 characters
+                    </p>
+                </div>
+            </div>
+            <fieldset class="rating-field">
+                <legend>Rating</legend>
+                <div class="rating-control">
+                    <div class="star-rating">
+                        <input type="radio" id="rating5" name="rating" value="5" required>
+                        <label for="rating5"><span class="visually-hidden">5 stars</span><span aria-hidden="true">&#9733;</span></label>
+                        <input type="radio" id="rating4" name="rating" value="4" required>
+                        <label for="rating4"><span class="visually-hidden">4 stars</span><span aria-hidden="true">&#9733;</span></label>
+                        <input type="radio" id="rating3" name="rating" value="3" required>
+                        <label for="rating3"><span class="visually-hidden">3 stars</span><span aria-hidden="true">&#9733;</span></label>
+                        <input type="radio" id="rating2" name="rating" value="2" required>
+                        <label for="rating2"><span class="visually-hidden">2 stars</span><span aria-hidden="true">&#9733;</span></label>
+                        <input type="radio" id="rating1" name="rating" value="1" required>
+                        <label for="rating1"><span class="visually-hidden">1 star</span><span aria-hidden="true">&#9733;</span></label>
+                    </div>
+                    <p class="field-hint">Choose 1 to 5 stars.</p>
+                </div>
+            </fieldset>
+            <button type="submit">Submit Review</button>
+        </form>
+        <script>
+            const reviewText = document.getElementById("reviewText");
+            const reviewCharacterCount = document.getElementById("review-character-count");
+            const updateReviewCharacterCount = function () {
+                reviewCharacterCount.textContent = reviewText.value.length + " / "
+                    + reviewText.maxLength + " characters";
+            };
+            reviewText.addEventListener("input", updateReviewCharacterCount);
+            updateReviewCharacterCount();
+        </script>
+    <% } %>
+</section>
+<% } %>

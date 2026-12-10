@@ -1,9 +1,68 @@
-.review-page {
-    max-width: 720px;
+.product-review-section {
+    max-width: 860px;
+    margin: 2rem auto;
+    border: 1px solid #dce3eb;
+    border-radius: 10px;
+    padding: 1.5rem;
+    background: #fff;
+    color: #263445;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.5;
+    box-shadow: 0 3px 12px rgb(26 45 68 / 6%);
 }
 
-.review-product-title {
+.product-review-section h2 {
     margin: 0 0 1rem;
+    color: #1b2b3b;
+    font-size: 1.5rem;
+}
+
+.review-message {
+    max-width: 860px;
+    margin: 1.5rem auto 0;
+    border: 1px solid #dce3eb;
+    border-left: 4px solid #1769aa;
+    border-radius: 8px;
+    padding: 0.85rem 1rem;
+    background: #fff;
+    color: #263445;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.5;
+}
+
+.review-login-message {
+    margin: 0;
+}
+
+.review-form {
+    border: 1px solid #dce3eb;
+    border-radius: 10px;
+    padding: 1.25rem 1.5rem;
+    background: #fff;
+    box-shadow: 0 3px 12px rgb(26 45 68 / 6%);
+}
+
+.review-form .review-text-field,
+.review-form .rating-field {
+    display: grid;
+    min-width: 0;
+    grid-template-columns: minmax(130px, 190px) minmax(0, 1fr);
+    align-items: start;
+    gap: 1rem;
+    margin: 0;
+    border: 0;
+    border-bottom: 1px solid #edf0f4;
+    padding: 0.8rem 0;
+}
+
+.review-form .review-text-field > label,
+.review-form .rating-field legend {
+    font-weight: 600;
+}
+
+.review-form .rating-field legend {
+    margin: 0;
+    padding: 0;
 }
 
 .review-form textarea {
@@ -16,6 +75,22 @@
     color: #263445;
     font: inherit;
     resize: vertical;
+}
+
+.review-form button {
+    margin: 1rem 0.5rem 0 0;
+    border: 0;
+    border-radius: 6px;
+    padding: 0.65rem 1rem;
+    background: #1769aa;
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.review-form button:hover {
+    background: #104c7d;
 }
 
 .review-input {
@@ -37,21 +112,7 @@
 }
 
 .rating-field {
-    min-width: 0;
-    margin: 0;
-    border: 0;
-    border-bottom: 1px solid #edf0f4;
-    padding: 0.8rem 0;
-    display: grid;
-    grid-template-columns: minmax(130px, 190px) minmax(0, 1fr);
-    align-items: start;
-    gap: 1rem;
-}
-
-.rating-field legend {
-    margin: 0;
-    padding: 0;
-    font-weight: 600;
+    min-inline-size: 0;
 }
 
 .rating-control {
@@ -117,14 +178,18 @@
     outline-offset: 2px;
 }
 
-.review-error {
-    border-left-color: #b42318;
-    background: #fff5f5;
-    color: #8c1d18;
-}
-
 @media (max-width: 560px) {
-    .rating-field {
+    .product-review-section {
+        margin: 1rem;
+        padding: 1rem;
+    }
+
+    .review-form {
+        padding: 1rem;
+    }
+
+    .review-form .review-text-field,
+    .review-form .rating-field {
         grid-template-columns: 1fr;
         gap: 0.35rem;
     }

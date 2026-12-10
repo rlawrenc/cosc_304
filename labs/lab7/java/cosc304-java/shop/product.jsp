@@ -5,13 +5,22 @@
 <%@ include file="escape.jspf" %>
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><title>Product Details</title></head>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Product Details</title>
+    <link rel="stylesheet" href="css/review.css">
+</head>
 <body>
 <%@ include file="header.jsp" %>
+<main>
 <h2>Product Details</h2>
 <%
 String productIdText = request.getParameter("id");
 int productId = -1;
+boolean productFound = false;
+String reviewCreationMessage = (String) session.getAttribute("reviewCreationMessage");
+session.removeAttribute("reviewCreationMessage");
 try
 {
     productId = Integer.parseInt(productIdText == null ? "" : productIdText.trim());
@@ -39,6 +48,7 @@ if (productId > 0)
             }
             else
             {
+                productFound = true;
                 String productName = rs.getString("productName");
                 BigDecimal price = rs.getBigDecimal("productPrice");
                 String description = rs.getString("productDesc");
@@ -73,6 +83,11 @@ if (productId > 0)
     }
 }
 %>
+<% if (reviewCreationMessage != null) { %>
+    <p class="review-message" role="status"><%= escapeHtml(reviewCreationMessage) %></p>
+<% } %>
+<%@ include file="reviewForm.jspf" %>
+</main>
 <p><a href="listprod.jsp">Continue Shopping</a> |
    <a href="index.jsp">Main Page</a></p>
 </body>
