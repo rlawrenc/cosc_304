@@ -17,6 +17,18 @@ for (String field : requiredFields) {
     formData.put(field, value.trim());
 }
 
+int productId;
+try {
+    productId = Integer.parseInt(formData.get("productId"));
+    if (productId <= 0) {
+        throw new NumberFormatException();
+    }
+} catch (NumberFormatException e) {
+    session.setAttribute("reviewCreationMessage", "Please select a valid product.");
+    response.sendRedirect("review.jsp");
+    return;
+}
+
 boolean reviewCreated = false;
 
 if (!formData.get("rating").matches("[1-5]")) {
@@ -32,6 +44,18 @@ if (formData.get("reviewText").length() > 1000) {
 }
 
 try(Connection con = getConnection()) {
+    String checkProductSQL = "SELECT 1 FROM product WHERE productId = ?";
+    try (PreparedStatement checkProductStmt = con.prepareStatement(checkProductSQL)) {
+        checkProductStmt.setInt(1, productId);
+        try (ResultSet rs = checkProductStmt.executeQuery()) {
+            if (!rs.next()) {
+                session.setAttribute("reviewCreationMessage", "Product not found. Please select a product to review.");
+                response.sendRedirect("review.jsp");
+                return;
+            }
+        }
+    }
+
     String username = (String) session.getAttribute("username");
     Integer customerId = -1;
     String getCustomerIdSQL = "SELECT customerId FROM customer WHERE userid = ?";
@@ -57,7 +81,7 @@ try(Connection con = getConnection()) {
     """;
     try (PreparedStatement checkPurchaseStmt = con.prepareStatement(checkPurchaseSQL)) {
         checkPurchaseStmt.setInt(1, customerId);
-        checkPurchaseStmt.setInt(2, Integer.parseInt(formData.get("productId")));
+        checkPurchaseStmt.setInt(2, productId);
         try (ResultSet rs = checkPurchaseStmt.executeQuery()) {
             if (rs.next() && rs.getInt(1) > 0) {
                 verifiedPurchase = true;
@@ -71,7 +95,7 @@ try(Connection con = getConnection()) {
     """;
 
     try (PreparedStatement pstmt = con.prepareStatement(insertSQL)) {
-        pstmt.setInt(1, Integer.parseInt(formData.get("productId")));
+        pstmt.setInt(1, productId);
         pstmt.setInt(2, customerId);
         pstmt.setString(3, formData.get("reviewText"));
         pstmt.setInt(4, Integer.parseInt(formData.get("rating")));
