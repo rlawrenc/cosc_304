@@ -41,3 +41,9 @@ Files review.jsp, createReview.jsp
 Agent: Copilot Fusion
 Model: gpt-6-luna
 Prompt: Change the review page to hide the form and prevent submission if the product id is not valid.
+
+Improved review page styling
+Files review.jsp, css/review.css
+Agent: Copilot Fusion
+Model: gpt-6-luna
+Prompt: Improve the styling of the review page to be similar to existing styles. The review rating should allow the user to click on the number of stars they wish to review the product. The user should also be informed of the maximum number of characters they can use for thier review.

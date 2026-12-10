@@ -1,0 +1,131 @@
+.review-page {
+    max-width: 720px;
+}
+
+.review-product-title {
+    margin: 0 0 1rem;
+}
+
+.review-form textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: 10rem;
+    padding: 0.65rem 0.75rem;
+    border: 1px solid #bdc9d6;
+    border-radius: 6px;
+    color: #263445;
+    font: inherit;
+    resize: vertical;
+}
+
+.review-input {
+    min-width: 0;
+}
+
+.field-hint {
+    margin: 0.35rem 0 0;
+    color: #526274;
+    font-size: 0.875rem;
+}
+
+.character-count {
+    margin: 0.2rem 0 0;
+    color: #526274;
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+.rating-field {
+    min-width: 0;
+    margin: 0;
+    border: 0;
+    border-bottom: 1px solid #edf0f4;
+    padding: 0.8rem 0;
+    display: grid;
+    grid-template-columns: minmax(130px, 190px) minmax(0, 1fr);
+    align-items: start;
+    gap: 1rem;
+}
+
+.rating-field legend {
+    margin: 0;
+    padding: 0;
+    font-weight: 600;
+}
+
+.rating-control {
+    min-width: 0;
+}
+
+.star-rating {
+    display: flex;
+    width: max-content;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+}
+
+.star-rating input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.star-rating label {
+    padding: 0 0.1rem;
+    color: #bdc9d6;
+    font-size: 2rem;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: color 0.15s ease-in-out;
+}
+
+.star-rating input:checked ~ label,
+.star-rating label:hover,
+.star-rating label:hover ~ label {
+    color: #f5a623;
+}
+
+.star-rating input:focus-visible + label {
+    outline: 3px solid #8cc8f2;
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+.review-form textarea:focus-visible,
+.review-form input:focus-visible,
+.review-form button:focus-visible {
+    outline: 3px solid #8cc8f2;
+    outline-offset: 2px;
+}
+
+.review-error {
+    border-left-color: #b42318;
+    background: #fff5f5;
+    color: #8c1d18;
+}
+
+@media (max-width: 560px) {
+    .rating-field {
+        grid-template-columns: 1fr;
+        gap: 0.35rem;
+    }
+}
