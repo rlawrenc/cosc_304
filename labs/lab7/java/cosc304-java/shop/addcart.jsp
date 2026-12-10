@@ -57,7 +57,8 @@
         ps = con.prepareStatement(
             "IF EXISTS (SELECT * FROM incart WHERE orderId = ? AND productId = ?) " +
             "UPDATE incart SET quantity = quantity + 1 WHERE orderId = ? AND productId = ? " +
-            "ELSE INSERT INTO incart VALUES (?, ?, ?, 1, ?)"//if not already in cart, add to cart with quantity 1
+            "ELSE INSERT INTO incart (orderId, customerId, productId, quantity, price) " +
+            "VALUES (?, ?, ?, 1, ?)"//if not already in cart, add to cart with quantity 1
         );
 
         ps.setInt(1, orderId);
