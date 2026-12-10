@@ -17,19 +17,6 @@
     font-size: 1.5rem;
 }
 
-.review-message {
-    max-width: 860px;
-    margin: 1.5rem auto 0;
-    border: 1px solid #dce3eb;
-    border-left: 4px solid #1769aa;
-    border-radius: 8px;
-    padding: 0.85rem 1rem;
-    background: #fff;
-    color: #263445;
-    font-family: Arial, Helvetica, sans-serif;
-    line-height: 1.5;
-}
-
 .review-login-message {
     margin: 0;
 }

@@ -1,4 +1,3 @@
-<% if (productFound) { %>
 <section class="product-review-section" aria-labelledby="review-form-title">
     <h2 id="review-form-title">Write a Review</h2>
     <% if (session.getAttribute("authenticatedUser") == null) { %>
@@ -50,4 +49,3 @@
         </script>
     <% } %>
 </section>
-<% } %>

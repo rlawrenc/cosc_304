@@ -52,4 +52,10 @@ Clean up review process
 Files reviewForm.jspf, createReview.jsp, product.jsp, css/review.css
 Agent: Copilot Fusion
 Model: gpt-6-luna
-Promt: Move the review form to be displayed underneath a product's details. 
+Prompt: Move the review form to be displayed underneath a product's details. 
+
+Improve styling for product details
+Files product.jsp, reviewForm.jspf, product-details.css, review.css
+Agent: Copilot Fusion
+Model: gpt-6-luna
+Prompt: Improve the styling of the product details page to be similar to existing stylings.

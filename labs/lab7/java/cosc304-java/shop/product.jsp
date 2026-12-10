@@ -9,18 +9,26 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Product Details</title>
+    <link rel="stylesheet" href="css/product-list.css">
+    <link rel="stylesheet" href="css/product-details.css">
     <link rel="stylesheet" href="css/review.css">
 </head>
 <body>
 <%@ include file="header.jsp" %>
-<main>
-<h2>Product Details</h2>
+<main class="page-shell product-page">
+<h1>Product Details</h1>
 <%
 String productIdText = request.getParameter("id");
 int productId = -1;
 boolean productFound = false;
+String productPageMessage = null;
 String reviewCreationMessage = (String) session.getAttribute("reviewCreationMessage");
 session.removeAttribute("reviewCreationMessage");
+String productName = null;
+BigDecimal price = null;
+String description = null;
+String imageURL = null;
+boolean hasDatabaseImage = false;
 try
 {
     productId = Integer.parseInt(productIdText == null ? "" : productIdText.trim());
@@ -28,7 +36,7 @@ try
 }
 catch (NumberFormatException ex)
 {
-    out.println("<p>Invalid product ID.</p>");
+    productPageMessage = "Invalid product ID.";
 }
 
 if (productId > 0)
@@ -44,51 +52,82 @@ if (productId > 0)
         {
             if (!rs.next())
             {
-                out.println("<p>Product not found.</p>");
+                productPageMessage = "Product not found.";
             }
             else
             {
                 productFound = true;
-                String productName = rs.getString("productName");
-                BigDecimal price = rs.getBigDecimal("productPrice");
-                String description = rs.getString("productDesc");
-                String imageURL = rs.getString("productImageURL");
-                boolean hasDatabaseImage = rs.getBytes("productImage") != null;
-
-                out.println("<h3>" + escapeHtml(productName) + "</h3>");
-                out.println("<p><strong>Product ID:</strong> " + productId + "</p>");
-                out.println("<p><strong>Price:</strong> " + money.format(price) + "</p>");
-                if (description != null && !description.isEmpty())
-                    out.println("<p><strong>Description:</strong> " + escapeHtml(description) + "</p>");
-
-                if (imageURL != null && !imageURL.isBlank())
-                    out.println("<p>Image from URL:<br><img src=\"" + escapeHtml(imageURL)
-                        + "\" alt=\"" + escapeHtml(productName) + "\" width=\"220\"></p>");
-                if (hasDatabaseImage)
-                    out.println("<p>Image from database:<br><img src=\"displayImage.jsp?id="
-                        + productId + "\" alt=\"Database image of " + escapeHtml(productName)
-                        + "\" width=\"220\"></p>");
-
-                String addLink = "addcart.jsp?id=" + productId
-                    + "&amp;name=" + URLEncoder.encode(productName, StandardCharsets.UTF_8)
-                    + "&amp;price=" + price.toPlainString();
-                out.println("<p><a href=\"" + addLink + "\">Add to Cart</a></p>");
+                productName = rs.getString("productName");
+                price = rs.getBigDecimal("productPrice");
+                description = rs.getString("productDesc");
+                imageURL = rs.getString("productImageURL");
+                hasDatabaseImage = rs.getBytes("productImage") != null;
             }
         }
     }
     catch (SQLException ex)
     {
         log("Unable to load product information", ex);
-        out.println("<p>Unable to load product information. Check the Tomcat logs.</p>");
+        productPageMessage = "Unable to load product information. Please try again later.";
     }
 }
 %>
-<% if (reviewCreationMessage != null) { %>
-    <p class="review-message" role="status"><%= escapeHtml(reviewCreationMessage) %></p>
+<% if (productPageMessage != null) { %>
+    <p class="product-page-notice product-page-error" role="alert"><%= escapeHtml(productPageMessage) %></p>
 <% } %>
+<% if (reviewCreationMessage != null) { %>
+    <p class="product-page-notice" role="status"><%= escapeHtml(reviewCreationMessage) %></p>
+<% } %>
+<% if (productFound) {
+    NumberFormat money = NumberFormat.getCurrencyInstance(Locale.CANADA);
+    String addLink = "addcart.jsp?id=" + productId
+        + "&name=" + URLEncoder.encode(productName, StandardCharsets.UTF_8)
+        + "&price=" + price.toPlainString();
+    boolean hasImageURL = imageURL != null && !imageURL.isBlank();
+%>
+    <section class="product-detail-card" aria-labelledby="product-name">
+        <div class="product-overview">
+            <h2 id="product-name"><%= escapeHtml(productName) %></h2>
+            <dl class="product-attributes">
+                <div>
+                    <dt>Product ID</dt>
+                    <dd><%= productId %></dd>
+                </div>
+                <div>
+                    <dt>Price</dt>
+                    <dd class="product-price"><%= money.format(price) %></dd>
+                </div>
+            </dl>
+            <% if (description != null && !description.isEmpty()) { %>
+                <p class="product-description"><%= escapeHtml(description) %></p>
+            <% } %>
+            <a class="add-to-cart" href="<%= escapeHtml(addLink) %>">Add to Cart</a>
+        </div>
+        <div class="product-images">
+            <% if (hasImageURL) { %>
+                <figure class="product-image">
+                    <img src="<%= escapeHtml(imageURL) %>" alt="<%= escapeHtml(productName) %>" width="220">
+                    <figcaption>Image from URL</figcaption>
+                </figure>
+            <% } %>
+            <% if (hasDatabaseImage) { %>
+                <figure class="product-image">
+                    <img src="displayImage.jsp?id=<%= productId %>"
+                        alt="Database image of <%= escapeHtml(productName) %>" width="220">
+                    <figcaption>Image from database</figcaption>
+                </figure>
+            <% } %>
+            <% if (!hasImageURL && !hasDatabaseImage) { %>
+                <p class="product-image-placeholder">No product image available.</p>
+            <% } %>
+        </div>
+    </section>
 <%@ include file="reviewForm.jspf" %>
+<% } %>
+<nav class="product-page-footer" aria-label="Product navigation">
+    <a href="listprod.jsp">Continue Shopping</a>
+    <a href="index.jsp">Main Page</a>
+</nav>
 </main>
-<p><a href="listprod.jsp">Continue Shopping</a> |
-   <a href="index.jsp">Main Page</a></p>
 </body>
 </html>
